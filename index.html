@@ -715,6 +715,18 @@ details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-weight:600}
 #msg{color:#b3261e;font-weight:500;margin:0;flex:1 1 240px}#msg:empty{display:none}
 @media(max-width:900px){#trk{grid-template-columns:minmax(0,1fr);height:auto}#mini{height:300px}#alt .fig{flex:none;height:220px}.secs{grid-template-columns:minmax(0,1fr)}#home{padding:16px 16px 0}#start button{flex:1 1 100%}.list{max-height:none}}
 
+@media(min-width:901px){ /* tutto in una schermata */
+#home{display:flex;flex-direction:column;padding-top:12px;padding-bottom:14px}#home>*{flex:none}
+#home header{height:46px;align-items:center;margin-bottom:10px;padding-right:560px;flex-wrap:nowrap}#home h1{font-size:34px;white-space:nowrap;flex:none}#home header p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#start{position:absolute;top:12px;right:max(20px,calc(50vw - 620px));width:540px;padding:0;margin:0;background:none;flex-wrap:nowrap;height:46px}#start button{flex:none;width:250px;min-height:46px}#msg{font-size:14px;line-height:1.2;text-align:right}
+.secs{gap:12px}.card{padding:10px 16px 12px}#home .card h2{font-size:21px;margin-bottom:4px}#home .card button,#home .card .file{min-height:36px;padding:4px 14px}#home .card input[type=number]{min-height:38px}
+#home .card .x{padding:0;width:38px}.dev{padding:5px 0}.dev small{font-size:13px}
+.duo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}.duo .chk{font-size:15px;min-height:36px;line-height:1.2}.duo #toLab{width:auto;margin:0;white-space:nowrap}
+#gpxBox{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}#gpxBox .chk{font-size:15px;min-height:36px}.tabs{margin-bottom:8px}.list{max-height:84px;margin-bottom:6px}
+#saved{padding:6px 16px;margin-bottom:10px;font-size:15px}details{margin-top:6px}
+#home>#det{flex:1 0 auto;margin-top:12px;display:flex;flex-direction:column;min-height:255px}#detH{margin-bottom:8px;align-items:center}#detH h2{font-size:28px}#stats b{font-size:24px}#stats span{font-size:13px}
+#trk,#blocks,#none{flex:1 1 0;height:auto;min-height:190px}.slg{margin-top:5px}}
+
 #ride{position:fixed;inset:0;background:var(--night);color:var(--pale);padding:12px;display:grid;gap:10px;grid-template:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1.5fr) auto/minmax(0,1.7fr) repeat(3,minmax(0,1fr));overflow-y:auto}
 .t{background:var(--tile);border-radius:10px;padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .t small{color:var(--dim);font-size:16px}.t b.n{font-size:clamp(40px,min(6.6vw,12vh),104px);line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -764,10 +776,9 @@ dialog::backdrop{background:rgba(15,30,22,.55)}dialog h2{margin-top:0;font-size:
   <div class="secs">
     <section class="card"><h2>Dispositivi</h2>
       <div class="dev"><div><strong>Rullo</strong><small id="tState">Non collegato</small></div><button id="tBt">Collega</button></div>
-      <div class="dev"><div><strong>Fascia cardio / orologio</strong><small id="hState">Sull'orologio attiva prima "Trasmetti FC"</small></div><button id="hBt">Collega</button></div>
+      <div class="dev"><div><strong>Fascia cardio / orologio</strong><small id="hState">Attiva "Trasmetti FC"</small></div><button id="hBt">Collega</button></div>
       <div class="dev"><div><strong>Telefono come cambio</strong><small id="pState">Facoltativo</small></div><button class="phone">Collega</button></div>
-      <label class="chk"><input type="checkbox" id="useSim" checked> Usa il rullo simulato, per provare</label>
-      <button id="toLab">Prova i dispositivi</button>
+      <div class="duo"><label class="chk"><input type="checkbox" id="useSim" checked> Rullo simulato</label><button id="toLab">Prova i dispositivi</button></div>
     </section>
     <section class="card"><h2>Traccia</h2>
       <div class="tabs"><button id="mR" aria-pressed="true">Percorso</button><button id="mW" aria-pressed="false">Intervalli</button></div>
@@ -3413,7 +3424,7 @@ function list(){
     b.setAttribute('aria-pressed',String(i===(mode==='R'?ri:wi)));b.onclick=()=>{if(mode==='R')ri=i;else wi=i;list()};
     if(mode==='R'){const k=document.createElement('button');k.className='x';k.textContent='×';k.setAttribute('aria-label','Togli '+x.name);k.onclick=()=>{routes.splice(i,1);if(ri>=i&&ri)ri--;keep();list()};w.append(k)}
     return w}));
-  $('mR').setAttribute('aria-pressed',String(mode==='R'));$('mW').setAttribute('aria-pressed',String(mode==='W'));$('gpxBox').hidden=mode==='W';detail()}
+  $('mR').setAttribute('aria-pressed',String(mode==='R'));$('mW').setAttribute('aria-pressed',String(mode==='W'));$('gpxBox').hidden=mode==='W';const k=$('list').querySelector('[aria-pressed=true]');if(k)$('list').scrollTop=k.offsetTop-$('list').offsetTop-20;detail()}
 let mini=null,lines,flags,dot,hx=null;
 const FLAG=e=>`<svg width="30" height="34" viewBox="0 0 30 34"><path d="M5 32V3" stroke="#222" stroke-width="2.6" stroke-linecap="round"/>${e?'<rect x="6" y="4" width="18" height="12" fill="#fff" stroke="#222" stroke-width="1.2"/><path d="M6 4h4.5v4H6zM15 4h4.5v4H15zM10.5 8H15v4h-4.5zM19.5 8H24v4h-4.5zM6 12h4.5v4H6zM15 12h4.5v4H15z" fill="#222"/>':'<path d="M6 4h17l-4.5 5.5L23 15H6z" fill="#2f9e44" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>'}</svg>`;
 const icon=e=>L.divIcon({className:'flag',html:FLAG(e),iconSize:[30,34],iconAnchor:[5,32]});
@@ -3542,7 +3553,7 @@ else{
   let lt=performance.now();
   setInterval(()=>{const n=performance.now(),dt=Math.min(5,(n-lt)/1000);lt=n;step(dt)},100);
   setInterval(()=>{if(R&&!document.hidden){hud();profile()}},250);
-  addEventListener('resize',()=>{if(!R)detail()});
+  let hs=0;const homeRo=new ResizeObserver(()=>{const k=$('det').clientHeight*1e4+$('det').clientWidth;if(k!==hs&&!R&&!lab.on){hs=k;requestAnimationFrame(detail)}});homeRo.observe($('det'));
   addEventListener('beforeunload',()=>{if(R)save()});
 }
 globalThis.__peerId=()=>peer?.id;globalThis.__t={readBike,enc,trainerGrade,GEARS,force,parseGpx,tcx,live,sim,bt,get R(){return R},step,pack};

@@ -733,13 +733,15 @@ details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-weight:600}
 #hero{grid-row:span 2;transition:background .5s}#hero b.n{font-size:clamp(96px,min(17vw,36vh),290px);line-height:.8}#hero small{color:inherit;font-size:19px;font-weight:600}
 #hero .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 18px}
 #gear .row{flex-wrap:nowrap;justify-content:space-between}#gear b.n{font-size:clamp(36px,min(5vw,11vh),84px)}#gear button{width:44px;height:48px;font-size:26px;padding:0;flex:none}
-#live{grid-column:1/3}#route{grid-column:3/5}#live,#route{padding:10px 14px}#live canvas,#route canvas{flex:1;min-height:0;width:100%;display:block;margin-top:6px}
+#low{grid-column:1/-1;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)}#low.two{grid-template-columns:repeat(2,minmax(0,1fr))}#mapB{padding:0;position:relative}#rmap{position:absolute;inset:0;background:#33403f;isolation:isolate}#ride #fol{position:absolute;right:8px;top:8px;z-index:2;min-height:36px;padding:4px 12px;font-size:14px;background:#141a1c}
+#spd small{color:var(--dim)}#spd{display:flex;align-items:center;gap:4px}#ride #spd button{padding:4px 10px;min-width:48px}#ride #spd [aria-pressed=true]{background:#eef3f1;color:#17261f}
+#live,#route{padding:10px 14px}#live canvas,#route canvas{flex:1;min-height:0;width:100%;display:block;margin-top:6px}
 .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #ride button{background:transparent;color:var(--pale);border-color:#6c7c7b}#ride button:hover{background:#33403f}
 #bar{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #effort{display:flex;gap:10px;align-items:center;flex:1 1 260px}#effort label{white-space:nowrap;flex:none}#effort input{flex:1;width:auto}#ride input{accent-color:#ff5a7e}
-#warn{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 20px;border-radius:8px;font-weight:600;text-align:center;max-width:86vw;box-shadow:0 4px 18px rgba(0,0,0,.45)}
-@media(max-width:760px){#ride{grid-template:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;padding:10px;gap:8px}#hero,#live,#route{grid-column:1/-1;grid-row:auto}#hero{gap:14px}#hero b.n{font-size:112px}.t{padding:8px 12px}.t b.n{font-size:44px}#live,#route{height:150px}#gear{grid-row:2;grid-column:1/-1}#warn{bottom:16px}}
+#warn{z-index:10;position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 20px;border-radius:8px;font-weight:600;text-align:center;max-width:86vw;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){#ride{grid-template:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;padding:10px;gap:8px}#hero,#low{grid-column:1/-1;grid-row:auto}#low,#low.two{grid-template-columns:minmax(0,1fr);gap:8px}#hero{gap:14px}#hero b.n{font-size:112px}.t{padding:8px 12px}.t b.n{font-size:44px}#live,#route{height:150px}#mapB{height:240px}#gear{grid-row:2;grid-column:1/-1}#warn{bottom:16px}}
 
 #lab{position:fixed;inset:0;background:var(--night);color:var(--pale);overflow-y:auto;padding:18px max(18px,calc(50vw - 640px)) 24px}
 #lab header{display:flex;justify-content:space-between;gap:10px 20px;align-items:center;flex-wrap:wrap;margin-bottom:14px}#lab h1{font-size:36px;margin:0}#lab header p{margin:0;color:var(--dim)}
@@ -833,10 +835,12 @@ dialog::backdrop{background:rgba(15,30,22,.55)}dialog h2{margin-top:0;font-size:
   <div class="t"><small>Velocità, km/h</small><b class="n" id="kmh">0</b></div>
   <div class="t"><small id="gradeL">Pendenza</small><b class="n" id="grade">0%</b></div>
   <div class="t"><small>Tempo</small><b class="n" id="time">0:00</b></div>
-  <div class="t" id="live"><div class="cap"><small>Ultimi 5 minuti</small><small><span style="color:#fff">▬</span> battito &nbsp; <span style="color:#58b368">■</span> watt, colore della zona</small></div><canvas id="chart"></canvas></div>
-  <div class="t" id="route"><div class="cap"><small id="roadN"></small><small id="roadTxt"></small></div><canvas id="prof"></canvas></div>
+  <div id="low"><div class="t" id="live"><div class="cap"><small>Ultimi 5 minuti</small><small><span style="color:#fff">▬</span> battito &nbsp; <span style="color:#58b368">■</span> watt, colore della zona</small></div><canvas id="chart"></canvas></div>
+  <div class="t" id="mapB"><div id="rmap"></div><button id="fol" aria-pressed="false">Segui da vicino</button></div>
+  <div class="t" id="route"><div class="cap"><small id="roadN"></small><small id="roadTxt"></small></div><canvas id="prof"></canvas></div></div>
   <div id="bar"><button id="pause">Pausa</button><button id="end">Termina</button><button class="phone">Telefono</button><button id="full">Schermo intero</button>
     <label class="chk" id="autoL"><input type="checkbox" id="auto"> Cambio automatico</label>
+    <div id="spd"><small>Simulazione</small><button data-x="1">×1</button><button data-x="10">×10</button><button data-x="60">×60</button></div>
     <div id="effort"><label for="eff">Sforzo simulato: <span id="effT">180</span> W</label><input id="eff" type="range" min="0" max="500" step="10" value="180"></div></div>
   <div id="warn" role="status" hidden></div>
 </section>
@@ -3333,7 +3337,7 @@ let mode='R',ri=0,wi=0,R=null;
 const flat=made('',50,100,()=>0);
 
 function newRide(){const c=cfg();return{c,mode,route:mode==='R'?routes[ri]:flat,wk:mode==='W'?workouts[wi]:null,loop:$('loop').checked,sim:isSim(),name:mode==='R'?routes[ri].name:workouts[wi].name,
-  start:Date.now(),v:0,s:0,t:0,gain:0,gear:13,bias:100,paused:false,done:false,smp:[],lastS:-1,w3:0,shiftT:0,low:0,sentT:0,sent:null}}
+  start:Date.now(),v:0,s:0,t:0,gain:0,gear:13,bias:100,paused:false,done:false,smp:[],lastS:-1,spd:1,clk:1e6,saved:0,w3:0,shiftT:0,low:0,sentT:0,sent:null}}
 const at=(r,s,k)=>{const i=clamp(s/DS,0,r.ele.length-1),a=Math.floor(i),b=Math.min(a+1,r.ele.length-1);return r[k][a]+(r[k][b]-r[k][a])*(i-a)};
 const pos=()=>R.loop?R.s%R.route.len:Math.min(R.s,R.route.len);
 function target(w,t){let a=0;for(let i=0;i<w.seg.length;i++){const[d,p,q]=w.seg[i];if(t<a+d)return{i,p:p+(q-p)*(t-a)/d,left:a+d-t};a+=d}return null}
@@ -3343,7 +3347,7 @@ function shift(d,who){
     const a=lab.gear;lab.gear=clamp(a+d,0,23);lab.log.unshift([new Date().toLocaleTimeString('it-IT'),`${who}: ${t}`,a===lab.gear?`${a+1} (limite)`:`${a+1} → ${lab.gear+1}`]);lab.log.length=Math.min(lab.log.length,5);lab.sentT=0;labCtl();labShow();tell();return}
   if(R.mode==='W')R.bias=clamp(R.bias+d*5,50,150);else R.gear=clamp(R.gear+d,0,23);R.shiftT=R.t;R.sent=null;R.sentT=0;control();hud();tell()}
 function control(){ // comando al rullo: subito dopo una cambiata, altrimenti al massimo una volta al secondo
-  const tr=trainer(),now=Date.now();if(!tr.ready||now-R.sentT<1000)return;
+  const tr=trainer(),now=R.sim?R.clk*1000:Date.now();if(!tr.ready||now-R.sentT<1000)return;
   let val,buf;
   if(R.mode==='W'){const g=target(R.wk,R.t);if(!g)return;val=Math.round(g.p/100*R.c.ftp*R.bias/100*(R.easy?.5:1));buf=enc.erg(val)}
   else{val=Math.round(trainerGrade(live.cad,GEARS[R.gear],at(R.route,pos(),'grd'),R.c)*1000);buf=enc.sim(val/1000)}
@@ -3352,12 +3356,15 @@ function control(){ // comando al rullo: subito dopo una cambiata, altrimenti al
 }
 function step(dt){
   if(!R&&lab.on){labStep(dt);return}
+  if(!R||!R.sim||R.spd===1||R.paused){one(dt);return}
+  for(let left=dt*R.spd;left>1e-6&&R&&!R.done;left-=.2)one(Math.min(.2,left))}
+function one(dt){
   if(!R||R.done)return;
   if(R.sim)sim.tick(R.paused?0:dt);
   else if(Date.now()-live.t>4000){live.w=0;live.cad=0}
   if(Date.now()-live.hrT>8000)live.hr=null;
   R.w3+=(live.w-R.w3)*Math.min(1,dt/1.2);
-  if(R.paused)return;
+  if(R.paused)return;R.clk+=dt;
   const r=R.route,g=R.mode==='R'?at(r,pos(),'grd'):0,n=Math.max(1,Math.ceil(dt/.1)),h=dt/n,s0=R.s;
   for(let i=0;i<n;i++){R.v+=(live.w*.97/Math.max(R.v,1)-force(R.v,g,R.c.m))/R.c.m*h;R.v=clamp(R.v,0,25);if(!live.w&&R.v<.4)R.v=0;R.s+=R.v*h}
   const moving=live.w>0||R.v>.5;
@@ -3367,11 +3374,11 @@ function step(dt){
   if($('auto').checked&&R.mode==='R'&&live.cad>20&&R.t-R.shiftT>2.5){if(live.cad>95)shift(1,'Automatico');else if(live.cad<75)shift(-1,'Automatico')}
   control();
   if(moving&&Math.floor(R.t)>R.lastS){R.lastS=Math.floor(R.t);
-    R.sumW=(R.sumW||0)+Math.round(live.w);R.smp.push([Date.now()-R.start,Math.round(R.s*10)/10,Math.round(at(r,R.mode==='R'?pos():0,'ele')*10)/10,Math.round(R.v*100)/100,Math.round(live.w),Math.round(live.cad),live.hr||0]);
-    if(R.lastS%15===0)save()}
+    R.sumW=(R.sumW||0)+Math.round(live.w);R.smp.push([R.sim?Math.round((R.clk-1e6)*1000):Date.now()-R.start,Math.round(R.s*10)/10,Math.round(at(r,R.mode==='R'?pos():0,'ele')*10)/10,Math.round(R.v*100)/100,Math.round(live.w),Math.round(live.cad),live.hr||0]);
+    if(Date.now()-R.saved>15000){R.saved=Date.now();save()}}
   if(R.mode==='R'?!R.loop&&R.s>=r.len:R.t>=R.wk.dur)end(true);
 }
-const pack=()=>({start:R.start,name:R.name,sim:R.sim,t:R.t,gain:R.gain,smp:R.smp});
+const pack=()=>({start:R.sim?Math.min(R.start,Date.now()-(R.clk-1e6)*1000):R.start,name:R.name,sim:R.sim,t:R.t,gain:R.gain,smp:R.smp});
 const save=()=>{if(R.smp.length>30)store.set('rs.ride',pack())};
 
 /* ---------- Prova dispositivi ---------- */
@@ -3428,6 +3435,23 @@ function list(){
 let mini=null,lines,flags,dot,hx=null;
 const FLAG=e=>`<svg width="30" height="34" viewBox="0 0 30 34"><path d="M5 32V3" stroke="#222" stroke-width="2.6" stroke-linecap="round"/>${e?'<rect x="6" y="4" width="18" height="12" fill="#fff" stroke="#222" stroke-width="1.2"/><path d="M6 4h4.5v4H6zM15 4h4.5v4H15zM10.5 8H15v4h-4.5zM19.5 8H24v4h-4.5zM6 12h4.5v4H6zM15 12h4.5v4H15z" fill="#222"/>':'<path d="M6 4h17l-4.5 5.5L23 15H6z" fill="#2f9e44" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>'}</svg>`;
 const icon=e=>L.divIcon({className:'flag',html:FLAG(e),iconSize:[30,34],iconAnchor:[5,32]});
+function topo(id,zoom){const m=L.map(id,{scrollWheelZoom:false,zoomControl:zoom});m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap, SRTM | © OpenTopoMap'}).addTo(m);return m}
+let rm=null,rl,rf,me,follow=false;
+function rideMap(){
+  const on=R.mode==='R';$('mapB').hidden=!on;$('low').className=on?'':'two';if(!on)return;
+  if(!rm){rm=topo('rmap',false);rl=['#fff','#d62828','#17261f'].map((c,i)=>L.polyline([],{color:c,weight:i?4.5:8,opacity:i?1:.9,interactive:false}).addTo(rm));rf=L.layerGroup().addTo(rm);
+    me=L.circleMarker([0,0],{radius:9,color:'#fff',weight:3,fillColor:'#1467c9',fillOpacity:1,interactive:false})}
+  rm.invalidateSize();R.ll=R.route.st.P.map(p=>[p.la,p.lo]);rl[0].setLatLngs(R.ll);rl[1].setLatLngs(R.ll);rl[2].setLatLngs([]);rf.clearLayers();
+  L.marker(R.ll[0],{icon:icon(0),interactive:false}).addTo(rf);L.marker(R.ll[R.ll.length-1],{icon:icon(1),interactive:false}).addTo(rf);
+  setFollow(false);me.setLatLng(R.ll[0]).addTo(rm)}
+function setFollow(f){follow=f;$('fol').textContent=f?'Tutta la traccia':'Segui da vicino';if(f)rm.setView(me.getLatLng(),14,{animate:false});else rm.fitBounds(L.latLngBounds(R.ll),{padding:[24,24],animate:false})}
+$('fol').onclick=()=>{setFollow(!follow);$('fol').blur()};
+function moveMe(){
+  if(R.mode!=='R')return;const P=R.route.st.P,s=pos();let a=0,b=P.length-1;while(b-a>1){const m=(a+b)>>1;if(P[m].d<=s)a=m;else b=m}
+  const k=clamp((s-P[a].d)/(P[b].d-P[a].d||1),0,1),q=[P[a].la+(P[b].la-P[a].la)*k,P[a].lo+(P[b].lo-P[a].lo)*k];
+  me.setLatLng(q).bringToFront();rl[2].setLatLngs(R.ll.slice(0,a+1).concat([q]));if(follow)rm.panTo(q,{animate:false})}
+new ResizeObserver(()=>{if(R&&rm&&R.mode==='R'){rm.invalidateSize();if(!follow)setFollow(false)}}).observe($('mapB'));
 function detail(){
   if($('home').hidden)return;const o=mode==='R'?routes[ri]:workouts[wi];
   $('detH').hidden=!o;$('none').hidden=!!o;$('trk').hidden=mode==='W'||!o;$('blocks').hidden=mode==='R';if(!o)return;
@@ -3435,8 +3459,7 @@ function detail(){
   const S=mode==='R'?[[it(o.len/1000),'km'],[Math.round(o.st.up),'m dislivello +'],[Math.round(o.st.down),'m dislivello −'],[Math.round(o.st.max),'quota max (m)'],[Math.round(o.st.min),'quota min (m)']]:[[Math.round(o.dur/60),'minuti'],[Math.min(...W),'watt minimi'],[Math.max(...W),'watt massimi']];
   $('stats').innerHTML=S.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
   if(mode==='W'){graph($('cv'),'W',o,0);return}
-  if(!mini){mini=L.map('mini',{scrollWheelZoom:false});mini.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap, SRTM | © OpenTopoMap'}).addTo(mini);
+  if(!mini){mini=topo('mini',true);
     lines=[L.polyline([],{color:'#fff',weight:8,opacity:.9}).addTo(mini),L.polyline([],{color:'#d62828',weight:4.5}).addTo(mini)];flags=L.layerGroup().addTo(mini);
     dot=L.circleMarker([0,0],{radius:6,color:'#fff',weight:3,fillColor:'#d62828',fillOpacity:1,interactive:false})}
   const ll=o.st.P.map(p=>[p.la,p.lo]);mini.invalidateSize();
@@ -3472,7 +3495,9 @@ $('go').onclick=()=>{
   if(!isSim()&&!bt.ready){$('msg').textContent='Collega prima il rullo, oppure spunta il rullo simulato.';return}
   store.set('rs.cfg',Object.fromEntries(['kg','bk','ftp','ring','cal'].map(i=>[i,$(i).value])));
   Object.assign(live,{w:0,cad:0});sim.vt=0;sim.hr=78;if(!isSim()&&!hrm.dev)live.hr=null;
-  R=newRide();running=true;awake();$('msg').textContent='';$('home').hidden=true;$('ride').hidden=false;$('effort').hidden=!R.sim;$('autoL').hidden=R.mode==='W';$('gT').textContent=R.mode==='W'?'Intensità, %':'Marcia';$('gradeL').textContent=R.mode==='W'?'Obiettivo, watt':'Pendenza';$('roadN').textContent=R.name;$('pause').textContent='Pausa';hud();profile()};
+  R=newRide();running=true;awake();$('msg').textContent='';$('home').hidden=true;$('ride').hidden=false;$('effort').hidden=$('spd').hidden=!R.sim;speed(1);rideMap();$('autoL').hidden=R.mode==='W';$('gT').textContent=R.mode==='W'?'Intensità, %':'Marcia';$('gradeL').textContent=R.mode==='W'?'Obiettivo, watt':'Pendenza';$('roadN').textContent=R.name;$('pause').textContent='Pausa';hud();profile()};
+function speed(x){R.spd=x;document.querySelectorAll('#spd button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.x===x)))}
+document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>{speed(+b.dataset.x);b.blur()});
 $('pause').onclick=()=>{R.paused=!R.paused;$('pause').textContent=R.paused?'Riprendi':'Pausa'};
 function end(auto){R.wasPaused=R.paused;R.paused=true;R.done=!!auto;save();
   const S=R.smp,avg=k=>S.length?S.reduce((a,s)=>a+s[k],0)/S.length:0,H=S.map(s=>s[6]).filter(Boolean);
@@ -3534,7 +3559,7 @@ const zone=k=>ZN.find(z=>k<z[0]);
 function graph(c,m,o,done){ // profilo del percorso o blocchi dell'allenamento
   const[x,w,h]=fit(c);if(!w)return;
   if(m==='R'){const lo=o.min,span=Math.max(100,o.max-lo),y=e=>h-h*.14-(e-lo)/span*h*.8;
-    for(let i=0;i<w;i+=2){const s=i/w*o.len;x.globalAlpha=i<done*w?.35:1;x.fillStyle=gcol(at(o,s,'grd'));x.fillRect(i,y(at(o,s,'ele')),2.4,h)}
+    for(let i=0;i<w;i+=2){const s=i/w*o.len;x.globalAlpha=i<done*w?.35:1;x.fillStyle=gcol(at(o,s,'grd'));x.fillRect(i,y(at(o,s,'ele')),2,h)}
     x.globalAlpha=1;if(c.id==='prof'){const X=done*w,Y=y(at(o,done*o.len,'ele'));x.fillStyle='#fff';x.fillRect(X-1.5,Y,3,h);x.beginPath();x.arc(clamp(X,7,w-7),Y,7,0,7);x.fill()}}
   else{let a=0;const y=k=>h-k/125*h;for(const[d,p,q]of o.seg){const x0=a/o.dur*w,x1=(a+d)/o.dur*w-2;x.fillStyle=zone(Math.max(p,q)/100)[1];x.beginPath();x.moveTo(x0,h);x.lineTo(x0,y(p));x.lineTo(x1,y(q));x.lineTo(x1,h);x.fill();a+=d}
     if(c.id==='prof'){x.fillStyle='rgba(32,41,44,.62)';x.fillRect(0,0,done*w,h);x.fillStyle='#fff';x.fillRect(done*w-1.5,0,3,h)}}}
@@ -3544,7 +3569,7 @@ function chart(){ // watt e battito, ultimi 5 minuti
   S.forEach((s,i)=>{x.fillStyle=zone(sm[i]/R.c.ftp)[1];x.fillRect((n-S.length+i)*bw,y(s[4]),bw+.6,h)});
   const Y=y(R.c.ftp);x.strokeStyle='#a3b1b0';x.lineWidth=1;x.setLineDash([5,5]);x.beginPath();x.moveTo(0,Y);x.lineTo(w,Y);x.stroke();x.setLineDash([]);x.fillStyle='#a3b1b0';x.font='14px Barlow,sans-serif';x.fillText('FTP '+R.c.ftp+' W',2,Y-6);
   x.strokeStyle='#fff';x.lineWidth=2.5;x.lineJoin='round';x.beginPath();let on=false;S.forEach((s,i)=>{if(!s[6]){on=false;return}const X=(n-S.length+i)*bw;on?x.lineTo(X,yh(s[6])):x.moveTo(X,yh(s[6]));on=true});x.stroke()}
-function profile(){if(!R)return;graph($('prof'),R.mode,R.mode==='R'?R.route:R.wk,R.mode==='R'?pos()/R.route.len:clamp(R.t/R.wk.dur,0,1));chart()}
+function profile(){if(!R)return;graph($('prof'),R.mode,R.mode==='R'?R.route:R.wk,R.mode==='R'?pos()/R.route.len:clamp(R.t/R.wk.dur,0,1));chart();moveMe()}
 
 /* ---------- Avvio ---------- */
 if(remoteId)remoteMode();

@@ -705,14 +705,15 @@ details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-weight:600}
 #det{margin-top:18px}
 #detH{display:flex;justify-content:space-between;align-items:end;gap:10px 30px;flex-wrap:wrap;margin-bottom:12px}#detH h2{font-size:34px;margin:0;overflow-wrap:anywhere}
 #stats{display:flex;gap:8px 26px;flex-wrap:wrap}#stats b{display:block;font:700 28px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}#stats span{color:#62706a;font-size:14px}
-#mini{height:clamp(260px,42vh,480px);border-radius:16px;overflow:hidden;margin-bottom:12px;background:#ebf0e6;isolation:isolate}.leaflet-container{font:inherit}.leaflet-control-attribution{font-size:11px!important}.flag{background:none;border:0}
+#trk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;height:clamp(340px,calc(100vh - 480px),560px)}#alt{display:flex;flex-direction:column}#alt .fig{flex:1;height:auto}
+#mini{border-radius:14px;overflow:hidden;background:#ebf0e6;isolation:isolate}.leaflet-container{font:inherit}.leaflet-control-attribution{font-size:11px!important}.flag{background:none;border:0}
 .fig{position:relative;height:170px;background:#ebf0e6;border-radius:14px}.fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 #blocks{height:300px;padding:16px}#blocks canvas{position:static}
 .slg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:#62706a;margin-top:8px}.slg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 #none{border:2px dashed #a9b8a3;border-radius:16px;min-height:clamp(220px,36vh,380px);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;gap:6px}#none h2{margin:0;font-size:30px}#home.drag #none{background:#ebf0e6;border-color:#587246}
 #start{position:sticky;bottom:0;z-index:5;background:#f6f7f3;padding:14px 0 18px;margin-top:14px;display:flex;gap:10px 20px;align-items:center;justify-content:flex-end;flex-wrap:wrap}#start button{flex:0 1 380px;min-height:54px;font-size:19px}
 #msg{color:#b3261e;font-weight:500;margin:0;flex:1 1 240px}#msg:empty{display:none}
-@media(max-width:900px){.secs{grid-template-columns:minmax(0,1fr)}#home{padding:16px 16px 0}#start button{flex:1 1 100%}.list{max-height:none}}
+@media(max-width:900px){#trk{grid-template-columns:minmax(0,1fr);height:auto}#mini{height:300px}#alt .fig{flex:none;height:220px}.secs{grid-template-columns:minmax(0,1fr)}#home{padding:16px 16px 0}#start button{flex:1 1 100%}.list{max-height:none}}
 
 #ride{position:fixed;inset:0;background:var(--night);color:var(--pale);padding:12px;display:grid;gap:10px;grid-template:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1.5fr) auto/minmax(0,1.7fr) repeat(3,minmax(0,1fr));overflow-y:auto}
 .t{background:var(--tile);border-radius:10px;padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
@@ -791,7 +792,7 @@ dialog::backdrop{background:rgba(15,30,22,.55)}dialog h2{margin-top:0;font-size:
   </div>
   <section id="det">
     <div id="detH"><h2 id="vN"></h2><div id="stats"></div></div>
-    <div id="trk"><div id="mini"></div><div class="fig"><canvas id="dProf"></canvas></div><div class="slg" id="slg"></div></div>
+    <div id="trk"><div id="mini"></div><div id="alt"><div class="fig"><canvas id="dProf"></canvas></div><div class="slg" id="slg"></div></div></div>
     <div class="fig" id="blocks"><canvas id="cv"></canvas></div>
     <div id="none"><h2>Nessuna traccia</h2><p class="soft">Carica un GPX, oppure trascinalo qui. Vanno bene quelli scaricati da Furia #1.</p></div>
   </section>

@@ -728,6 +728,23 @@ details{margin-top:10px}summary{cursor:pointer;min-height:32px;font-weight:600}
 #warn{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 20px;border-radius:8px;font-weight:600;text-align:center;max-width:86vw;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 @media(max-width:760px){#ride{grid-template:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;padding:10px;gap:8px}#hero,#live,#route{grid-column:1/-1;grid-row:auto}#hero{gap:14px}#hero b.n{font-size:112px}.t{padding:8px 12px}.t b.n{font-size:44px}#live,#route{height:150px}#gear{grid-row:2;grid-column:1/-1}#warn{bottom:16px}}
 
+#lab{position:fixed;inset:0;background:var(--night);color:var(--pale);overflow-y:auto;padding:18px max(18px,calc(50vw - 640px)) 24px}
+#lab header{display:flex;justify-content:space-between;gap:10px 20px;align-items:center;flex-wrap:wrap;margin-bottom:14px}#lab h1{font-size:36px;margin:0}#lab header p{margin:0;color:var(--dim)}
+#lab .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+#lab .p{background:var(--tile);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+#lab h2{margin:0;font-size:25px}#lab small{color:var(--dim);font-size:15px}#lab .st{display:flex;gap:8px;align-items:center;font-size:16px;line-height:1.3;min-height:42px}
+.st i{width:12px;height:12px;border-radius:50%;flex:none;background:#7c8a89}.st.on i{background:#58d17a}.st.no i{background:#ff7a8f}
+#lab .big{font-size:110px;line-height:.85;font-variant-numeric:tabular-nums}
+#lab button{background:transparent;color:var(--pale);border-color:#6c7c7b}#lab button:hover{background:#33403f}#lab input{accent-color:#ff5a7e}
+#lHr{width:100%;height:150px;display:block}
+.gr{display:flex;align-items:center;justify-content:space-between;gap:10px}.gr button{width:60px;height:60px;font-size:30px;padding:0}
+#steps{display:flex;gap:3px;align-items:end;height:54px}#steps i{flex:1;background:#3c4a4a;border-radius:2px}#steps i.on{background:#7c8f8e}#steps i.now{background:#ff5a7e}
+#log{list-style:none;margin:0;padding:0;font-size:15px;min-height:150px}#log li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #35413f}#log li:first-child{font-weight:600}#log span{color:var(--dim);font-variant-numeric:tabular-nums}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three b.n{display:block;font-size:46px;font-variant-numeric:tabular-nums}
+#lab label{color:var(--pale);font-size:15px}
+#toLab{width:100%;margin-top:4px}
+@media(max-width:900px){#lab .cols{grid-template-columns:minmax(0,1fr)}}
+
 dialog{border:0;border-radius:14px;padding:28px;width:min(520px,calc(100vw - 32px));color:var(--ink)}
 dialog::backdrop{background:rgba(15,30,22,.55)}dialog h2{margin-top:0;font-size:32px}
 #qr svg{width:220px;height:220px;display:block;margin:0 auto 12px}
@@ -749,6 +766,7 @@ dialog::backdrop{background:rgba(15,30,22,.55)}dialog h2{margin-top:0;font-size:
       <div class="dev"><div><strong>Fascia cardio / orologio</strong><small id="hState">Sull'orologio attiva prima "Trasmetti FC"</small></div><button id="hBt">Collega</button></div>
       <div class="dev"><div><strong>Telefono come cambio</strong><small id="pState">Facoltativo</small></div><button class="phone">Collega</button></div>
       <label class="chk"><input type="checkbox" id="useSim" checked> Usa il rullo simulato, per provare</label>
+      <button id="toLab">Prova i dispositivi</button>
     </section>
     <section class="card"><h2>Traccia</h2>
       <div class="tabs"><button id="mR" aria-pressed="true">Percorso</button><button id="mW" aria-pressed="false">Intervalli</button></div>
@@ -779,6 +797,21 @@ dialog::backdrop{background:rgba(15,30,22,.55)}dialog h2{margin-top:0;font-size:
   </section>
   <div id="start"><p id="msg" role="alert"></p><button class="go" id="go">Inizia a pedalare</button></div>
 </main>
+
+<section id="lab" hidden>
+  <header><div><h1>Prova dispositivi</h1><p>Controlla che i dati arrivino, prima di pedalare.</p></div><button id="labX">Torna indietro</button></header>
+  <div class="cols">
+    <div class="p"><h2>Battito</h2><div class="st" id="lHs"><i></i><span></span></div><div><b class="n big" id="lH">–</b> <small>bpm</small></div><canvas id="lHr"></canvas><small id="lHm">Ultimi 60 secondi</small></div>
+    <div class="p"><h2>Marce</h2><div class="st" id="lPs"><i></i><span></span></div>
+      <div class="gr"><button id="lDn" aria-label="Più leggero">−</button><b class="n big" id="lG">14</b><button id="lUp" aria-label="Più duro">+</button></div>
+      <div id="steps" aria-hidden="true"></div><small>Ultimi comandi ricevuti</small><ul id="log"></ul></div>
+    <div class="p"><h2>Rullo</h2><div class="st" id="lTs"><i></i><span></span></div>
+      <div class="three"><div><b class="n" id="lW">0</b><small>watt</small></div><div><b class="n" id="lC">0</b><small>rpm</small></div><div><b class="n" id="lV">0</b><small>km/h ruota</small></div></div>
+      <label for="lSl">Salita di prova: <span id="lSlT">0</span>%<input id="lSl" type="range" min="0" max="12" step="1" value="0"></label>
+      <label for="lEf" id="lEfL">Sforzo simulato: <span id="lEfT">180</span> W<input id="lEf" type="range" min="0" max="500" step="10" value="180"></label>
+      <small id="lCmd"></small><small>Indurendo la marcia, a parità di sforzo, la cadenza deve scendere. Scalando deve salire.</small></div>
+  </div>
+</section>
 
 <section id="ride" hidden>
   <div class="t" id="hero"><small id="zone">Zona 1</small><b class="n" id="w">0</b><div class="foot"><small>watt</small><small id="wkg"></small><small id="wavg"></small></div></div>
@@ -3140,7 +3173,7 @@ function remoteMode(){
   const link=()=>{try{conn?.close()}catch{}
     conn=peer.connect(remoteId,{reliable:true});last=Date.now();
     conn.on('open',()=>{last=Date.now();st('Collegato')});
-    conn.on('data',d=>{last=Date.now();st('Collegato');$('rG').textContent=d.g;$('rGt').textContent=d.t;$('rW').textContent=d.w;$('rH').textContent=d.h})};
+    conn.on('data',d=>{last=Date.now();st('Collegato');if(d.p){conn.send({p:d.p});return}$('rG').textContent=d.g;$('rGt').textContent=d.t;$('rW').textContent=d.w;$('rH').textContent=d.h})};
   const boot=()=>{peer=new Peer();peer.on('open',link);peer.on('disconnected',()=>{try{peer.reconnect()}catch{}});peer.on('error',()=>st('Non trovo il PC. Riprovo…'))};
   boot();
   setInterval(()=>{if(Date.now()-last>6000){last=Date.now();st('Collegamento perso. Riprovo…');if(peer.destroyed)boot();else if(peer.open)link()}},1500);
@@ -3257,7 +3290,7 @@ const bt={dev:null,cp:null,ready:false,busy:false,next:null,wait:null,sent:0,
   async cmd(buf){ // 1 = accettato
     const ans=new Promise(r=>{this.wait=r;setTimeout(()=>r(0),2500)});
     if(this.cp.writeValueWithResponse)await this.cp.writeValueWithResponse(buf);else await this.cp.writeValue(buf);
-    const r=await ans;this.wait=null;return r},
+    const r=await ans;this.wait=null;this.ans=r;return r},
   async send(buf){this.next=buf;if(this.busy||!this.ready)return;this.busy=true;
     try{while(this.next&&this.ready){const b=this.next;this.next=null;await this.cmd(b)}}catch{}finally{this.busy=false}}
 };
@@ -3293,7 +3326,10 @@ const at=(r,s,k)=>{const i=clamp(s/DS,0,r.ele.length-1),a=Math.floor(i),b=Math.m
 const pos=()=>R.loop?R.s%R.route.len:Math.min(R.s,R.route.len);
 function target(w,t){let a=0;for(let i=0;i<w.seg.length;i++){const[d,p,q]=w.seg[i];if(t<a+d)return{i,p:p+(q-p)*(t-a)/d,left:a+d-t};a+=d}return null}
 
-function shift(d){if(!R)return;if(R.mode==='W')R.bias=clamp(R.bias+d*5,50,150);else R.gear=clamp(R.gear+d,0,23);R.shiftT=R.t;R.sent=null;R.sentT=0;control();hud();tell()}
+function shift(d,who){
+  if(!R){const t=d>0?'più duro':'più leggero';if(!lab.on){if(who==='Telefono')pState('Collegato, ricevuto: '+t,'ok');return}
+    const a=lab.gear;lab.gear=clamp(a+d,0,23);lab.log.unshift([new Date().toLocaleTimeString('it-IT'),`${who}: ${t}`,a===lab.gear?`${a+1} (limite)`:`${a+1} → ${lab.gear+1}`]);lab.log.length=Math.min(lab.log.length,5);lab.sentT=0;labCtl();labShow();tell();return}
+  if(R.mode==='W')R.bias=clamp(R.bias+d*5,50,150);else R.gear=clamp(R.gear+d,0,23);R.shiftT=R.t;R.sent=null;R.sentT=0;control();hud();tell()}
 function control(){ // comando al rullo: subito dopo una cambiata, altrimenti al massimo una volta al secondo
   const tr=trainer(),now=Date.now();if(!tr.ready||now-R.sentT<1000)return;
   let val,buf;
@@ -3303,6 +3339,7 @@ function control(){ // comando al rullo: subito dopo una cambiata, altrimenti al
   R.sent=val;R.sentT=now;tr.send(buf);
 }
 function step(dt){
+  if(!R&&lab.on){labStep(dt);return}
   if(!R||R.done)return;
   if(R.sim)sim.tick(R.paused?0:dt);
   else if(Date.now()-live.t>4000){live.w=0;live.cad=0}
@@ -3315,7 +3352,7 @@ function step(dt){
   if(moving){R.t+=dt;if(R.mode==='R'&&g>0)R.gain+=g*(R.s-s0)}
   if(R.mode==='W'){ // se la cadenza crolla alleggerisce, poi torna al valore giusto
     R.low=live.cad<35&&R.t>8?R.low+dt:0;const e=R.easy;if(R.low>3)R.easy=true;else if(live.cad>60)R.easy=false;if(e!==R.easy)R.sentT=0}
-  if($('auto').checked&&R.mode==='R'&&live.cad>20&&R.t-R.shiftT>2.5){if(live.cad>95)shift(1);else if(live.cad<75)shift(-1)}
+  if($('auto').checked&&R.mode==='R'&&live.cad>20&&R.t-R.shiftT>2.5){if(live.cad>95)shift(1,'Automatico');else if(live.cad<75)shift(-1,'Automatico')}
   control();
   if(moving&&Math.floor(R.t)>R.lastS){R.lastS=Math.floor(R.t);
     R.sumW=(R.sumW||0)+Math.round(live.w);R.smp.push([Date.now()-R.start,Math.round(R.s*10)/10,Math.round(at(r,R.mode==='R'?pos():0,'ele')*10)/10,Math.round(R.v*100)/100,Math.round(live.w),Math.round(live.cad),live.hr||0]);
@@ -3324,6 +3361,36 @@ function step(dt){
 }
 const pack=()=>({start:R.start,name:R.name,sim:R.sim,t:R.t,gain:R.gain,smp:R.smp});
 const save=()=>{if(R.smp.length>30)store.set('rs.ride',pack())};
+
+/* ---------- Prova dispositivi ---------- */
+const lab={on:false,gear:13,grade:0,log:[],hr:[],rtt:null,sentT:0,g:0,lastHr:0};
+function labCtl(){const tr=trainer(),n=Date.now();if(!tr.ready||n-lab.sentT<1000)return;lab.sentT=n;lab.g=trainerGrade(live.cad,GEARS[lab.gear],lab.grade,cfg());tr.send(enc.sim(lab.g))}
+function labStep(dt){
+  if(isSim())sim.tick(dt);else if(Date.now()-live.t>4000)live.w=live.cad=live.kmh=0;
+  if(Date.now()-live.hrT>8000)live.hr=null;labCtl();
+  const s=Date.now();if(s-lab.lastHr>=500){lab.lastHr=s;lab.hr.push(live.hr);if(lab.hr.length>120)lab.hr.shift()}}
+const stat=(id,c,t)=>{$(id).className='st '+c;$(id).lastElementChild.textContent=t};
+function labShow(){
+  const h=live.hr,s=isSim();
+  if(hrm.dev)stat('lHs',h?'on':'no',h?`${hrm.dev.name||'Dispositivo'}: dati in arrivo`:`${hrm.dev.name||'Dispositivo'}: collegato, ma non arrivano dati`);else stat('lHs',s?'':'no',s?'Battito simulato: nessun orologio collegato':'Nessun orologio o fascia collegati');
+  $('lH').textContent=h||'–';
+  const v=lab.hr.filter(Boolean);$('lHm').textContent='Ultimi 60 secondi'+(v.length?`: da ${Math.min(...v)} a ${Math.max(...v)} bpm`:'');
+  const[x,w,H]=fit($('lHr'));if(w){const lo=v.length?Math.min(...v)-8:50,hi=v.length?Math.max(...v)+8:100,X=i=>w-(lab.hr.length-1-i)*w/119,Y=b=>H-6-(b-lo)/(hi-lo)*(H-12);
+    x.strokeStyle='#35413f';x.lineWidth=1;for(const k of[.25,.5,.75]){x.beginPath();x.moveTo(0,H*k);x.lineTo(w,H*k);x.stroke()}
+    x.strokeStyle='#ff5a7e';x.lineWidth=3;x.lineJoin='round';x.beginPath();let on=false;lab.hr.forEach((b,i)=>{if(!b){on=false;return}on?x.lineTo(X(i),Y(b)):x.moveTo(X(i),Y(b));on=true});x.stroke()}
+  const n=conns.filter(c=>c.open).length;stat('lPs',n?'on':'',n?'Telefono collegato'+(lab.rtt!=null?`, ritardo circa ${Math.max(1,Math.round(lab.rtt/2))} millisecondi`:''):'Telefono non collegato: usa i pulsanti o le frecce');
+  $('lG').textContent=lab.gear+1;$('steps').innerHTML=GEARS.map((_,i)=>`<i style="height:${25+i*3.2}%" class="${i===lab.gear?'now':i<lab.gear?'on':''}"></i>`).join('');
+  $('log').innerHTML=lab.log.length?lab.log.map(([t,a,b])=>`<li><span>${t}</span>${a}<b>${b}</b></li>`).join(''):'<li>Ancora nessuno. Premi un pulsante.</li>';
+  const fresh=Date.now()-live.t<4000;stat('lTs',s?'':bt.ready&&fresh?'on':'no',s?'Rullo simulato':bt.ready?(fresh?`${bt.dev.name||'Rullo'}: dati in arrivo`:'Collegato, ma non arrivano dati: pedala'):'Rullo non collegato');
+  $('lW').textContent=Math.round(live.w);$('lC').textContent=Math.round(live.cad);$('lV').textContent=Math.round(live.kmh);$('lEfL').hidden=!s;
+  $('lCmd').textContent=!s&&!bt.ready?'Nessun comando inviato.':`Resistenza inviata al rullo: come una salita del ${it(lab.g*100)}%`+(s?'.':bt.ans===1?', accettata.':', nessuna conferma.')}
+function labOpen(){Object.assign(live,{w:0,cad:0,kmh:0});sim.vt=90/60*cfg().r0*CIRC;if(!hrm.dev)live.hr=null;Object.assign(lab,{on:true,hr:[],sentT:0,rtt:null});sim.effort=+$('lEf').value;$('home').hidden=true;$('lab').hidden=false;awake();labShow();tell()}
+function labClose(){lab.on=false;if(!isSim())bt.send(enc.sim(0));sim.effort=+$('eff').value;$('lab').hidden=true;$('home').hidden=false;detail();tell()}
+$('toLab').onclick=labOpen;$('labX').onclick=labClose;
+$('lSl').oninput=e=>{lab.grade=e.target.value/100;$('lSlT').textContent=e.target.value;lab.sentT=0};$('lEf').oninput=e=>{sim.effort=+e.target.value;$('lEfT').textContent=e.target.value};
+for(const i of['lSl','lEf'])$(i).addEventListener('change',()=>$(i).blur());
+setInterval(()=>{if(lab.on){labShow()}},250);
+setInterval(()=>{if(lab.on)for(const c of conns)if(c.open)c.send({p:Date.now()})},2000);
 
 /* ---------- File TCX per Garmin Connect e Strava ---------- */
 function tcx(d){
@@ -3408,10 +3475,11 @@ $('dEnd').addEventListener('cancel',e=>{e.preventDefault();if(!R.done)$('back').
 $('new').onclick=()=>{if(!R.sim)bt.send(enc.sim(0));$('dEnd').close();R=null;running=false;wl?.release?.().catch(()=>{});$('ride').hidden=true;$('home').hidden=false;saved();detail()};
 $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
 $('eff').oninput=e=>{sim.effort=+e.target.value;$('effT').textContent=e.target.value};
-$('gUp').onclick=()=>shift(1);$('gDn').onclick=()=>shift(-1);
-addEventListener('keydown',e=>{if(!R||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
+$('gUp').onclick=$('lUp').onclick=()=>shift(1,'Schermo');$('gDn').onclick=$('lDn').onclick=()=>shift(-1,'Schermo');
+addEventListener('keydown',e=>{if(!R&&!lab.on||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
   const up=['ArrowUp','PageDown','ArrowRight','+'].includes(e.key),dn=['ArrowDown','PageUp','ArrowLeft','-'].includes(e.key);
-  if((up||dn)&&!(e.target.type==='range'&&e.key.startsWith('Arrow'))){e.preventDefault();if(!e.repeat)shift(up?1:-1)}
+  if((up||dn)&&!(e.target.type==='range'&&e.key.startsWith('Arrow'))){e.preventDefault();if(!e.repeat)shift(up?1:-1,'Tastiera')}
+  else if(lab.on){if(e.key==='Escape')labClose()}
   else if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();$('pause').click()}});
 $('eff').addEventListener('change',()=>$('eff').blur());
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -3431,7 +3499,7 @@ function hud(){
 
 /* ---------- Telefono, lato PC ---------- */
 let peer=null,conns=[];
-const tell=()=>{const m=R?{g:R.mode==='W'?R.bias:R.gear+1,t:R.mode==='W'?'intensità %':'marcia',w:Math.round(live.w),h:live.hr||'–'}:{g:'–',t:'marcia',w:'–',h:'–'};for(const c of conns)if(c.open)c.send(m)};
+const tell=()=>{const m=R?{g:R.mode==='W'?R.bias:R.gear+1,t:R.mode==='W'?'intensità %':'marcia',w:Math.round(live.w),h:live.hr||'–'}:lab.on?{g:lab.gear+1,t:'marcia',w:Math.round(live.w),h:live.hr||'–'}:{g:'–',t:'marcia',w:'–',h:live.hr||'–'};for(const c of conns)if(c.open)c.send(m)};
 setInterval(tell,1000);
 function phone(){
   $('dPhone').showModal();
@@ -3441,7 +3509,7 @@ function phone(){
   $('qrSt').textContent='Preparo il collegamento…';peer=new Peer(id);
   peer.on('open',()=>{const q=qrcode(0,'M'),u=location.href.split('#')[0]+'#r='+id;q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('qrTxt').textContent='Inquadra il codice con la fotocamera del telefono. Meglio se è sullo stesso Wi-Fi del PC.';$('qrSt').textContent='In attesa del telefono…'});
   const upd=()=>{conns=conns.filter(c=>c.open);const n=conns.length;pState(n?'Collegato':'In attesa del telefono',n?'ok':'');$('qrSt').textContent=n?'Telefono collegato. Puoi chiudere.':'In attesa del telefono…'};
-  peer.on('connection',c=>{c.on('open',()=>{conns.push(c);upd();tell()});c.on('data',d=>{if(d&&(d.s===1||d.s===-1))shift(d.s)});c.on('close',upd)});
+  peer.on('connection',c=>{c.on('open',()=>{conns.push(c);upd();tell()});c.on('data',d=>{if(!d)return;if(d.p){lab.rtt=Date.now()-d.p;return}if(d.s===1||d.s===-1)shift(d.s,'Telefono')});c.on('close',upd)});
   peer.on('disconnected',()=>setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch{}},2000));
   peer.on('error',x=>{if(!conns.length)$('qrSt').textContent='Servizio di collegamento non raggiungibile. Controlla internet e riprova.';if(peer.destroyed||x.type==='network'&&!conns.length){try{peer.destroy()}catch{}peer=null}})}
 document.querySelectorAll('.phone').forEach(b=>b.onclick=phone);
